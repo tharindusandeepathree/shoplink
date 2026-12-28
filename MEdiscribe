@@ -1,0 +1,23 @@
+MEdiscribe
+
+-dashboard 
+-pations navigate
+-apoointment date filter
+
+
+New List
+1.Dashboard - Remove "Pending Lab Results" and "Critical Patients" Tabs and lets have only 2 fields
+2.Add Dictate button in the top that applies to all the fields
+3.SOAP Api - "Parse to SOAP" / (the patient is presented with the abdominal pain and nausea and his hear rate is 72 bpm and pressure  is 140/70 and oxygen level is 98)
+4.Appointment we need to add Reason (Plantext/New Field) field to the table
+5.Appointment all the details we need to show (Type, Reason, Notes)
+6.Appointment - Filter date 
+7.Appointment - Stats should be clickable to see the individual details (Today, This Week, This Month)
+
+
+
+1.⁠ ⁠Complete form Start Over button "Start Over", after Transcript
+ 2.⁠ ⁠Report Subjective fields should be 2 fields in each row
+ 3.⁠ ⁠Assessment >> IC Code pull note smooth as current backend
+ 4.⁠ ⁠Primary Setup and Change similar to backend 
+
