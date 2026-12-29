@@ -107,6 +107,35 @@
       align-items: center;
     }
 
+    .acts {
+      display: flex;
+      gap: 10px
+    }
+
+    .btn.call {
+      gap: 8px
+    }
+
+    @media(max-width:480px) {
+      nav .brand {
+        font-size: 1rem
+      }
+
+      nav .brand img {
+        width: 30px;
+        height: 30px
+      }
+
+      nav .btn {
+        padding: 7px 10px;
+        font-size: .8rem
+      }
+
+      nav .acts {
+        gap: 6px
+      }
+    }
+
     .btn.o {
       background: none;
       color: var(--forest)
@@ -373,8 +402,13 @@
 <body>
   <nav class="w"><a class="brand" href="#"><img src="images/logo.png" alt="">ShopLink LK</a>
     <div class="menu"><a href="#">Home</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
-    <a class="btn wa"><img src="images/whatsapp.png" alt=""
-        style="width:22px;height:22px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:8px">WhatsApp</a>
+    <div class="acts"><a class="btn call" href="tel:+9477970814" aria-label="Call"><svg width="18" height="18"
+          viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
+        </svg>Call</a><a class="btn wa"><img src="images/whatsapp.png" alt=""
+          style="width:22px;height:22px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:8px">WhatsApp</a>
+    </div>
   </nav>
   <main class="w">
     <div class="hero">
@@ -464,8 +498,9 @@
     </div>
   </footer>
   <script>
-    const NUMBER = "94700000000"; // ඔයාගේ WhatsApp අංකය: 94 + මුල් 0 නැතිව
+    const NUMBER = "9477970814"; // 94 + මුල් 0 නැතිව
     document.querySelectorAll('.wa').forEach(a => a.href = 'https://wa.me/' + NUMBER);
+    document.querySelectorAll('.call').forEach(a => a.href = 'tel:+' + NUMBER);
     document.querySelector('.num').textContent = '0' + NUMBER.slice(2);
     document.querySelectorAll('img').forEach(i => { const f = () => i.style.display = 'none'; i.onerror = f; if (i.complete && !i.naturalWidth) f() });
   </script>
