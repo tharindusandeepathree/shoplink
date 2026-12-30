@@ -384,8 +384,7 @@
 
     @media(max-width:600px) {
       .f {
-        font-size: .75rem;
-        padding: 7px 10px
+        display: none
       }
 
       .bar {
@@ -439,6 +438,54 @@
       cursor: pointer;
       font-size: 1rem
     }
+
+    nav .num {
+      letter-spacing: .08em
+    }
+
+    nav {
+      min-height: 88px
+    }
+
+    nav .btn.contact.stuck {
+      position: fixed;
+      top: 16px;
+      right: max(16px, calc((100% - 1100px) / 2 + 22px));
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 50%;
+      justify-content: center;
+      box-shadow: 0 8px 20px #123d2f55
+    }
+
+    nav .contact {
+      position: relative;
+      z-index: 1000;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    nav .contact .num {
+      display: inline-block;
+      overflow: hidden
+    }
+
+    nav .btn.contact.stuck {
+      position: fixed;
+      gap: 0
+    }
+
+    .contact.stuck .num {
+      max-width: 0;
+      opacity: 0
+    }
+
+    .contact.stuck svg {
+      width: 22px;
+      height: 22px
+    }
   </style>
 </head>
 
@@ -450,7 +497,7 @@
         fill="currentColor" aria-hidden="true">
         <path
           d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
-      </svg>Contact</button>
+      </svg><span class="num"></span></button>
   </nav>
   <dialog id="contactPop" aria-labelledby="popTitle" onclick="if (event.target === this) this.close()">
     <div class="pop">
@@ -475,8 +522,7 @@
       <h1>දැන් Online</h1>
       <p>Website, social media, Google Maps සහ වීඩියෝ, ඔක්කොම එකම තැනකින්.</p>
       <div class="row"><button type="button" class="btn" aria-haspopup="dialog"
-          onclick="document.getElementById('contactPop').showModal()">අපිට කතා කරන්න</button><a class="btn o"
-          href="#services">අපේ සේවා</a></div>
+          onclick="document.getElementById('contactPop').showModal()">අපිට කතා කරන්න</button></div>
       <div class="bar"><span>🌐 Website</span><span>📱 Social Media</span><span>📍 Google Maps</span><span>🎬
           Promotional Videos</span></div>
       <div class="g3 why">
@@ -485,7 +531,7 @@
           <p>ඔයාගේ shop එක හොයන අයට Google Maps එකේ ලේසියෙන්ම පෙන්නනවා.</p>
         </div>
         <div>
-          <h3>🤝 විශ්වාසය</h3>
+          <h3>🤝 විශ්වාසය ඇති වෙනවා</h3>
           <p>ඔයාගේ shop එක ඇත්තටම තියෙනවා කියලා customer දැනගන්නවා.</p>
         </div>
         <div>
@@ -526,17 +572,6 @@
         </div>
       </div>
     </section>
-    <section class="band"><q>එක පාරක් කියන්න, platforms ඔක්කොම අපි update කරනවා.</q>
-      <div>
-        <h3>එක තැනක්</h3>සේවා ඔක්කොම
-      </div>
-      <div>
-        <h3>එකම brand</h3>හැම platform එකකම
-      </div>
-      <div>
-        <h3>අනුරාධපුර</h3>ඔයාගේ shop එකටම එනවා
-      </div>
-    </section>
   </main>
   <footer id="contact">
     <div class="w g3">
@@ -560,6 +595,27 @@
     document.querySelectorAll('.call').forEach(a => a.href = 'tel:+' + NUMBER);
     document.querySelectorAll('.num').forEach(n => n.textContent = '0' + NUMBER.slice(2));
     document.querySelectorAll('img').forEach(i => { const f = () => i.style.display = 'none'; i.onerror = f; if (i.complete && !i.naturalWidth) f() });
+    const contact = document.querySelector('nav .contact');
+    contact.setAttribute('aria-label', 'Contact 0' + NUMBER.slice(2));
+    const label = contact.querySelector('.num');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const stick = () => {
+      const on = window.scrollY > 70;
+      if (on === contact.classList.contains('stuck')) return;
+      const a = contact.getBoundingClientRect(), aw = label.getBoundingClientRect().width, ao = getComputedStyle(label).opacity;
+      [contact, label].forEach(e => e.getAnimations().forEach(x => x.cancel()));
+      contact.classList.toggle('stuck', on);
+      if (calm.matches) return;
+      const b = contact.getBoundingClientRect(), bw = label.getBoundingClientRect().width;
+      const timing = { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' };
+      contact.animate([
+        { width: a.width + 'px', height: a.height + 'px', transform: `translate(${a.right - b.right}px, ${a.top - b.top}px)` },
+        { width: b.width + 'px', height: b.height + 'px', transform: 'none' }
+      ], timing);
+      label.animate([{ maxWidth: aw + 'px', opacity: ao }, { maxWidth: bw + 'px', opacity: on ? 0 : 1 }], timing);
+    };
+    addEventListener('scroll', stick, { passive: true });
+    stick();
   </script>
 </body>
 
